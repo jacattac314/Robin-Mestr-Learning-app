@@ -1,68 +1,26 @@
-"use client";
-
-import { useState } from "react";
-import TranscriptInput from "@/components/TranscriptInput";
-import RoadmapDisplay from "@/components/RoadmapDisplay";
-import { Roadmap, ApiError } from "@/lib/types";
+import Link from "next/link";
 
 export default function Home() {
-  const [roadmap, setRoadmap] = useState<Roadmap | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubmit = async (transcript: string) => {
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch("/api/generate-roadmap", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ transcript }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        const errorData = data as ApiError;
-        throw new Error(errorData.details || errorData.error);
-      }
-
-      setRoadmap(data.roadmap);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "An unexpected error occurred"
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleReset = () => {
-    setRoadmap(null);
-    setError(null);
-  };
-
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <header className="mb-8 text-center">
+    <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+      <header className="text-center">
         <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Transcript to Roadmap
+          Robin Mestr Learning App
         </h1>
         <p className="mt-2 text-base text-gray-600">
-          Transform strategy transcripts into structured product roadmaps with
-          AI-powered decomposition
-        </p>
-        <p className="mt-1 text-sm text-gray-400">
-          Themes &rarr; Initiatives &rarr; Epics &rarr; User Stories
+          AI-powered tools for product strategy and process engineering
         </p>
       </header>
 
-      {error && (
-        <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4">
-          <div className="flex items-start gap-3">
+      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {/* Transcript to Roadmap */}
+        <Link
+          href="/roadmap"
+          className="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:border-blue-300 hover:shadow-md"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 transition-colors group-hover:bg-blue-200">
             <svg
-              className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-500"
+              className="h-5 w-5 text-blue-600"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -71,67 +29,62 @@ export default function Home() {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
               />
             </svg>
-            <div>
-              <h3 className="text-sm font-semibold text-red-800">
-                Generation Failed
-              </h3>
-              <p className="mt-1 text-sm text-red-700">{error}</p>
-              <button
-                onClick={() => setError(null)}
-                className="mt-2 text-sm font-medium text-red-600 underline hover:text-red-800"
-              >
-                Dismiss
-              </button>
-            </div>
           </div>
-        </div>
-      )}
+          <h2 className="mt-4 text-lg font-semibold text-gray-900">
+            Transcript to Roadmap
+          </h2>
+          <p className="mt-1 text-sm text-gray-600">
+            Transform strategy transcripts into structured product roadmaps.
+            Decompose into Themes, Initiatives, Epics, and User Stories with
+            RICE scoring and Now/Next/Later views.
+          </p>
+          <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-blue-600 group-hover:text-blue-700">
+            Open Tool
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </Link>
 
-      {roadmap ? (
-        <RoadmapDisplay roadmap={roadmap} onReset={handleReset} />
-      ) : (
-        <div className="mx-auto max-w-3xl">
-          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">
-              Paste Your Transcript
-            </h2>
-            <TranscriptInput onSubmit={handleSubmit} isLoading={isLoading} />
+        {/* SentientFlow AI */}
+        <Link
+          href="/sentientflow"
+          className="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:border-purple-300 hover:shadow-md"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 transition-colors group-hover:bg-purple-200">
+            <svg
+              className="h-5 w-5 text-purple-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
           </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-lg border border-gray-200 bg-white p-4">
-              <h3 className="text-sm font-semibold text-gray-900">
-                Hierarchical Decomposition
-              </h3>
-              <p className="mt-1 text-xs text-gray-500">
-                Automatically breaks down strategy into Themes, Initiatives,
-                Epics, and User Stories following industry best practices.
-              </p>
-            </div>
-            <div className="rounded-lg border border-gray-200 bg-white p-4">
-              <h3 className="text-sm font-semibold text-gray-900">
-                Now / Next / Later
-              </h3>
-              <p className="mt-1 text-xs text-gray-500">
-                View your roadmap through a time-horizon lens that embraces
-                uncertainty and communicates priority without false precision.
-              </p>
-            </div>
-            <div className="rounded-lg border border-gray-200 bg-white p-4">
-              <h3 className="text-sm font-semibold text-gray-900">
-                RICE Scoring
-              </h3>
-              <p className="mt-1 text-xs text-gray-500">
-                Each epic includes estimated Reach, Impact, Confidence, and
-                Effort scores for transparent, defensible prioritization.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+          <h2 className="mt-4 text-lg font-semibold text-gray-900">
+            SentientFlow AI
+          </h2>
+          <p className="mt-1 text-sm text-gray-600">
+            Autonomous Process Engineering &amp; Adversarial Validation. Upload
+            event logs to mine process graphs, identify bottlenecks with
+            Critical Path Analysis, and run Red Team attacks.
+          </p>
+          <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-purple-600 group-hover:text-purple-700">
+            Open Tool
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </Link>
+      </div>
     </main>
   );
 }

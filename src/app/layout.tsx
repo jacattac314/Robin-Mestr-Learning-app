@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Transcript to Roadmap - AI Strategy Decomposition",
+  title: "Robin Mestr Learning App",
   description:
-    "Transform meeting transcripts and strategy documents into structured product roadmaps using AI-powered analysis.",
+    "AI-powered tools for transcript-to-roadmap decomposition and autonomous process engineering.",
 };
 
 export default function RootLayout({
